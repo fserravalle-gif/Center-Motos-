@@ -28,3 +28,16 @@ test('el respaldo contempla inventario, marcas, modelos y compatibilidades',()=>
  assert.match(source,/Array\.isArray\(parsed\.fitments\)/);
  assert.match(source,/apps\.map\(f=>/);
 });
+
+test('la búsqueda por cilindrada usa aplicaciones registradas y no infiere compatibilidad',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'../src/main.js'),'utf8');
+ assert.match(source,/matchingPartIds=cc\?new Set\(fitments\.filter/);
+ assert.match(source,/String\(model\.cc\)===String\(cc\)/);
+ assert.match(source,/!matchingPartIds\|\|matchingPartIds\.has\(p\.id\)/);
+});
+test('cada pieza admite stock mínimo y las alertas lo respetan',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'../src/main.js'),'utf8');
+ assert.match(source,/id="pminstock"/);
+ assert.match(source,/minStock:Math\.max\(0/);
+ assert.match(source,/qty\(p\.id\)<=\(Number\(p\.minStock\)\|\|0\)/);
+});
