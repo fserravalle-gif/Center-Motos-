@@ -1,0 +1,13 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const catalog=JSON.parse(fs.readFileSync(new URL('../data/catalogo-inicial-ar.json',import.meta.url),'utf8'));
+test('catálogo inicial contiene marcas, cilindradas y familias',()=>{
+ assert.ok(catalog.brands.length>=20);
+ assert.ok(catalog.displacements_cc.includes(110));
+ assert.ok(catalog.part_families.includes('Motor'));
+});
+test('no se declaran compatibilidades sin verificar',()=>{
+ assert.equal(catalog.fitments.length,0);
+ assert.match(catalog.compatibility_policy,/No afirmar compatibilidad/);
+});
