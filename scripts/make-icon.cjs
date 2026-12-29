@@ -8,7 +8,7 @@ async function main() {
   const source = path.join(root, 'public', 'center-motos-logo.jpg');
   const output = path.join(root, 'build', 'center-motos.ico');
   await fs.mkdir(path.dirname(output), { recursive: true });
-  const png = await sharp(source)
+  const png = await sharp(source, { failOn: 'none' })
     .resize(256, 256, { fit: 'contain', background: '#ffffff' })
     .png()
     .toBuffer();
