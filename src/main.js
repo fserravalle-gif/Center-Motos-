@@ -1,0 +1,14 @@
+import './style.css';
+import catalog from '../data/catalogo-inicial-ar.json';
+const app=document.querySelector('#app');
+const cats=['Motor','Transmisión','Frenos','Suspensión','Electricidad','Carrocería','Filtros y mantenimiento','Accesorios'];
+app.innerHTML=`
+<header class="top"><div class="brand"><div class="mark">CM</div><div><b>CENTER MOTOS</b><small>RIVADAVIA · ITALIA</small></div></div><div class="topright"><span>CATÁLOGO Y REPUESTOS</span><span class="status"><i></i> Modo local</span></div></header>
+<main><section class="hero"><div><p class="eyebrow">CENTRO DE REPUESTOS</p><h1>Catálogo de repuestos</h1><p class="sub">Encontrá piezas, códigos y aplicaciones para motos del mercado argentino.</p></div><div class="hero-chip">BASE ARGENTINA <b>1.0.0</b></div></section>
+<section class="search panel"><div class="section-head"><div><h2>Consultar catálogo</h2><p>Filtrá por tipo de repuesto y cilindrada.</p></div><span class="count">${catalog.brands.length} marcas iniciales</span></div>
+<label>1. Categoría</label><div class="categories">${cats.map((c,i)=>`<label class="cat"><input type="radio" name="cat" value="${c}" ${i===0?'checked':''}><span>${c}</span></label>`).join('')}</div>
+<div class="fields"><div><label for="cc">2. Cilindrada</label><select id="cc"><option value="">Todas las cilindradas</option>${catalog.displacements_cc.map(n=>`<option value="${n}">${n} cc</option>`).join('')}</select></div><div><label for="part">3. Nombre o código de pieza (opcional)</label><input id="part" placeholder="Ej.: kit de transmisión, filtro, código OEM..."></div></div>
+<button id="search">Consultar catálogo <span>→</span></button><div id="result" class="result" aria-live="polite"></div></section>
+<section class="below"><div class="panel stat"><strong>${catalog.brands.length}</strong><span>Marcas cargadas</span></div><div class="panel stat"><strong>${catalog.models.length}</strong><span>Referencias de modelos</span></div><div class="panel stat"><strong>${catalog.part_types.length}</strong><span>Tipos de piezas</span></div><div class="panel note"><b>Compatibilidades responsables</b><span>Las aplicaciones se incorporan como verificadas o pendientes. No se deducen únicamente por cilindrada.</span></div></section></main>
+<footer> CENTER MOTOS <span>·</span> Aplicación local para Windows</footer>`;
+document.querySelector('#search').addEventListener('click',()=>{const cat=document.querySelector('input[name="cat"]:checked')?.value;const cc=document.querySelector('#cc').value;const term=document.querySelector('#part').value.trim();document.querySelector('#result').innerHTML=`<b>Consulta preparada</b><p>Categoría: ${cat} · Cilindrada: ${cc?cc+' cc':'Todas'} · Búsqueda: ${term||'Sin término'}</p><small>El catálogo inicial está cargado. Las compatibilidades concretas se mostrarán al incorporar registros verificados.</small>`;});
