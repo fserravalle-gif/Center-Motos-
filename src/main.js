@@ -11,7 +11,7 @@ let models=readList(MODELS_KEY,catalog.models.map((name,i)=>({id:'model-'+i,name
 let fitments=readList(FITMENTS_KEY,[]);
 function saveAdmin(){localStorage.setItem(BRANDS_KEY,JSON.stringify(brands));localStorage.setItem(MODELS_KEY,JSON.stringify(models));localStorage.setItem(FITMENTS_KEY,JSON.stringify(fitments));}
 
-function load(){try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):defaults;}catch{return defaults;}}
+function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return defaults;const parsed=JSON.parse(raw);return Array.isArray(parsed)&&parsed.length>0?parsed:defaults;}catch{return defaults;}}
 function save(){localStorage.setItem(KEY,JSON.stringify(parts));}
 const app=document.querySelector('#app');
 const cats=catalog.part_families;
