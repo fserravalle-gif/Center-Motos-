@@ -16,7 +16,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(parts));}
 const app=document.querySelector('#app');
 const cats=catalog.part_families;
 app.innerHTML=`
-<header class="top"><div class="brand"><div class="mark">CM</div><div><b>CENTER MOTOS</b><small>RIVADAVIA · ITALIA</small></div></div><div class="topright"><span>CATÁLOGO Y REPUESTOS</span><span class="status"><i></i> Datos guardados en este equipo</span></div></header>
+<header class="top"><div class="brand"><img class="brand-logo" src="./center-motos-logo.jpg" alt="Logo oficial Center Motos"><div><b>CENTER MOTOS</b><small>RIVADAVIA · ITALIA</small></div></div><div class="topright"><span>CATÁLOGO Y REPUESTOS</span><span class="status"><i></i> Datos guardados en este equipo</span></div></header>
 <main><section class="hero"><div><p class="eyebrow">CENTRO DE REPUESTOS</p><h1>Catálogo de repuestos</h1><p class="sub">Consultá y administrá piezas para motos del mercado argentino.</p></div><div class="hero-chip">CENTER MOTOS <b>PC 1.0.0</b></div></section>
 <section class="search panel"><div class="section-head"><div><h2>Consultar catálogo</h2><p>Filtrá por familia, cilindrada y nombre o código.</p></div><span class="count">${catalog.brands.length} marcas iniciales</span></div>
 <label>1. Categoría</label><div class="categories">${cats.map((c,i)=>`<label class="cat"><input type="radio" name="cat" value="${c}" ${i===0?'checked':''}><span>${c}</span></label>`).join('')}</div>
