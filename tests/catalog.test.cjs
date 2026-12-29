@@ -21,3 +21,10 @@ test('la base no inventa aplicaciones y permite ampliación local',()=>{
  assert.match(source,/Verificada con evidencia/);
  assert.match(source,/Pendiente de confirmar/);
 });
+
+test('el respaldo contempla inventario, marcas, modelos y compatibilidades',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'../src/main.js'),'utf8');
+ assert.match(source,/exportedAt:new Date\(\)\.toISOString\(\),parts,brands,models,fitments/);
+ assert.match(source,/Array\.isArray\(parsed\.fitments\)/);
+ assert.match(source,/apps\.map\(f=>/);
+});
